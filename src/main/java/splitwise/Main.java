@@ -1,41 +1,46 @@
 package splitwise;
 
+import splitwise.model.PercentageExpenseRequest;
+import splitwise.repository.dao.LedgerDao;
 import splitwise.repository.dao.UserDao;
 import splitwise.repository.entities.LedgerEntity;
 import splitwise.repository.entities.UserEntity;
 import splitwise.service.IUserService;
+import splitwise.service.impl.SplitServiceImpl;
 import splitwise.service.impl.UserServiceImpl;
 
+import java.util.List;
 import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
 
-        System.out.print("Enter user name: ");
-        String name = scanner.nextLine();
+        LedgerDao ledgerDao = null;
+        UserDao userDao = null;
 
-        System.out.print("Enter user email: ");
-        String email = scanner.nextLine();
+        // Service object
+        SplitServiceImpl splitService = new SplitServiceImpl(null, null);
 
-        System.out.print("Enter user age: ");
-        int age = scanner.nextInt();
-        scanner.nextLine();
+        String payerId = "U1";
+        Double totalAmount = 1000.0;
+        List<String> users = List.of("U1", "U2", "U3");
+        Integer numberOfUsers = users.size();
 
-        UserEntity newUser = new UserEntity();
-        newUser.setUserName(name);
 
-//        -------------------------------------
+        List<PercentageExpenseRequest> percentageExpenseRequests = List.of(
+                new PercentageExpenseRequest("U2", 40.0),
+                new PercentageExpenseRequest("U3", 60.0)
+        );
 
-        LedgerEntity transactionEntity = new LedgerEntity();
-        transactionEntity.setEntryAmount(100.0);
-        System.out.println(transactionEntity.getEntryAmount());
+        // Method call
+        splitService.splitExpensePercent(
+                payerId,
+                totalAmount,
+                numberOfUsers,
+                users,
+                percentageExpenseRequests
+        );
 
-//        ---------------------------------------
-//        User creation flow
-        UserDao userDao = new UserDao();
-        IUserService userService = new UserServiceImpl(userDao);
-        userService.createUser("bhai", "bhai@gmail.com", "simmi03", 22);
     }
 
 }

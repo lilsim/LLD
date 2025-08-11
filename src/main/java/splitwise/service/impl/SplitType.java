@@ -1,4 +1,7 @@
 package splitwise.service.impl;
 
-public class SplitType {
+public enum SplitType {
+    EQUAL,
+    RATIO,
+    PERCENT
 }
